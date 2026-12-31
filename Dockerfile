@@ -21,9 +21,11 @@ COPY pyproject.toml uv.lock ./
 
 # TODO 1-1: 패키지를 설치합니다. 명령은 uv sync --locked 입니다
 # 형식: RUN 명령. RUN 은 이미지를 만드는 동안 명령을 실행합니다
+RUN uv sync --locked
 
 # TODO 1-2: 이 폴더의 코드를 모두 /app 으로 복사합니다. .dockerignore 에 적은 파일은 빠집니다
 # 형식: COPY 복사할 것 받을 폴더. 점(.) 은 지금 폴더입니다
+copy . .
 
 # ARG: 이미지를 빌드할 때 받는 값입니다. 5단계에서 GitHub Actions 가 commit 번호를 적어 주고, /version 이 돌려줍니다
 ARG GIT_SHA=unknown
@@ -38,3 +40,4 @@ USER shop
 # TODO 1-3: 컨테이너를 시작할 때 실행할 명령을 적습니다. 명령은 uvicorn app.main:app --host 0.0.0.0 --port 8000 입니다
 # 형식: CMD ["낱말", "낱말", ...]. 띄어쓰기로 나뉜 낱말마다 큰따옴표로 묶습니다
 # --host 0.0.0.0: 컨테이너 밖에서 온 요청도 받습니다. 적지 않으면 컨테이너 안에서 보낸 요청만 받습니다
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
